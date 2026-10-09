@@ -1,0 +1,21 @@
+﻿# Java compiled files
+
+*.class
+
+# Secrets and environment variables
+
+.env
+.env.*
+!.env.example
+
+# Logs and backups
+
+*.log
+*.bak
+*.sql.bak
+
+# IDE files
+
+.idea/
+.vscode/
+*.iml

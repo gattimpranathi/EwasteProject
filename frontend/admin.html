@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #1b5e20;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin: 30px 0 18px;
+            color: #1b5e20;
+            border-left: 6px solid #2e7d32;
+            padding-left: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            transition: 0.3s;
+            border-top: 5px solid #2e7d32;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 22px rgba(0,0,0,0.18);
+        }
+
+        .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: #1b5e20;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.5;
+            min-height: 48px;
+            margin-bottom: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #2e7d32;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1b5e20;
+        }
+
+        .logout-section {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .logout {
+            display: inline-block;
+            text-decoration: none;
+            background: #c62828;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .logout:hover {
+            background: #8e0000;
+        }
+
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .section-title {
+                font-size: 21px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Admin Dashboard</h1>
+    <p>Manage e-waste requests, users, collectors and system analytics.</p>
+</header>
+
+
+<div class="container">
+
+    <!-- REQUEST MANAGEMENT -->
+
+    <h2 class="section-title">📋 Request Management</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">⏳</div>
+
+            <h3>Pending Requests</h3>
+
+            <p>
+                Review and manage newly submitted e-waste
+                collection requests.
+            </p>
+
+            <a class="btn"
+               href="/EwasteProject/pending-requests">
+                View Pending
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">✅</div>
+
+            <h3>Accepted Requests</h3>
+
+            <p>
+                View accepted requests and assign collectors
+                for pickup.
+            </p>
+
+            <a class="btn"
+               href="/EwasteProject/accepted-requests">
+                View Accepted
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">🔍</div>
+
+            <h3>Search Requests</h3>
+
+            <p>
+                Search and filter requests using request ID,
+                user ID, status and waste type.
+            </p>
+
+            <a class="btn"
+               href="/EwasteProject/request-search">
+                Search
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- REPORTS AND ANALYTICS -->
+
+    <h2 class="section-title">📊 Reports &amp; Analytics</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">📈</div>
+
+            <h3>Dashboard Statistics</h3>
+
+            <p>
+                View total users, requests, collectors and
+                request status statistics.
+            </p>
+
+            <a class="btn"
+               href="/EwasteProject/admin-stats">
+                View Statistics
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">♻️</div>
+
+            <h3>Waste Analytics</h3>
+
+            <p>
+                Analyse waste types and total quantities
+                reported by users.
+            </p>
+
+            <a class="btn"
+               href="/EwasteProject/waste-analytics">
+                View Analytics
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- SYSTEM MANAGEMENT -->
+
+    <h2 class="section-title">⚙️ System Management</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🚚</div>
+
+            <h3>Manage Collectors</h3>
+
+            <p>
+                Add collectors and manage their availability
+                status.
+            </p>
+
+            <a class="btn"
+               href="/EwasteProject/frontend/collectors.html">
+                Manage Collectors
+            </a>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">👥</div>
+
+            <h3>User Management</h3>
+
+            <p>
+                View registered users and their account
+                information.
+            </p>
+
+            <a class="btn"
+               href="/EwasteProject/admin-users">
+                View Users
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- LOGOUT -->
+
+    <div class="logout-section">
+
+        <a class="logout"
+           href="/EwasteProject/logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    <p>♻️ E-Waste Management System</p>
+
+    <p>
+        Admin Control Panel • Building a Cleaner Future
+    </p>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Collector Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #333;
+        }
+
+        header {
+            background: #2e7d32;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        h2 {
+            color: #1b5e20;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 24px;
+            margin: 8px;
+            background: #2e7d32;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #1b5e20;
+        }
+
+        .logout {
+            background: #c62828;
+        }
+
+        .logout:hover {
+            background: #8e0000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Collector Dashboard</h1>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Welcome Collector</h2>
+        <p>Manage your assigned e-waste collection requests.</p>
+    </div>
+
+    <div class="card">
+        <h2>My Assigned Requests</h2>
+        <p>View the requests assigned to you and update their collection status.</p>
+
+        <a class="btn"
+           href="/EwasteProject/collector-dashboard">
+            View My Assigned Requests
+        </a>
+    </div>
+
+    <div class="card">
+        <a class="btn"
+           href="/EwasteProject/frontend/collector-login.html">
+            Back to Login
+        </a>
+
+        <a class="btn logout"
+           href="/EwasteProject/logout">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    ♻️ E-Waste Management System
+</footer>
+
+</body>
+</html>
