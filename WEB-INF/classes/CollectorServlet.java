@@ -1,3 +1,4 @@
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.sql.Connection;
@@ -9,6 +10,8 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+
+import org.mindrot.jbcrypt.BCrypt;
 
 @WebServlet("/collectors")
 public class CollectorServlet extends HttpServlet {
@@ -204,6 +207,11 @@ public class CollectorServlet extends HttpServlet {
             vehicleNumber = "NOT ASSIGNED";
         }
 
+        // Hash password using BCrypt
+        String hashedPassword = BCrypt.hashpw(
+                password, BCrypt.gensalt(12)
+        );
+
         String sql =
                 "INSERT INTO collectors " +
                 "(name, email, password, phone, vehicle_number, status) " +
@@ -218,7 +226,7 @@ public class CollectorServlet extends HttpServlet {
             try (PreparedStatement ps = con.prepareStatement(sql)) {
                 ps.setString(1, name.trim());
                 ps.setString(2, email.trim());
-                ps.setString(3, password);
+                ps.setString(3, hashedPassword);
                 ps.setString(4, phone);
                 ps.setString(5, vehicleNumber.trim());
 

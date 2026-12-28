@@ -19,3 +19,12 @@
 .idea/
 .vscode/
 *.iml
+# Build output
+target/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+ewaste_backup.sql
+ewaste_backup.sql

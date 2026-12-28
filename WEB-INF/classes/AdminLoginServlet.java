@@ -1,3 +1,4 @@
+
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,51 +10,91 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.mindrot.jbcrypt.BCrypt;
+
 public class AdminLoginServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request,
-                           HttpServletResponse response)
+                          HttpServletResponse response)
             throws ServletException, IOException {
 
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
-        String sql = "SELECT id, name, role FROM users WHERE email = ? AND password = ? AND role = 'ADMIN'";
+        String sql = "SELECT id, name, role, password FROM users WHERE email = ? AND role = 'ADMIN'";
 
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DBConnection.getConnection()) {
 
-            ps.setString(1, email);
-            ps.setString(2, password);
+            if (con == null) {
+                response.sendError(500, "Database connection failed");
+                return;
+            }
 
-            ResultSet rs = ps.executeQuery();
+            try (PreparedStatement ps = con.prepareStatement(sql)) {
 
-            if (rs.next()) {
+                ps.setString(1, email);
 
-                HttpSession session = request.getSession();
+                try (ResultSet rs = ps.executeQuery()) {
 
-                session.setAttribute("user_id", rs.getInt("id"));
-                session.setAttribute("name", rs.getString("name"));
-                session.setAttribute("role", "ADMIN");
+                    if (rs.next()) {
 
-                response.sendRedirect(
-                    "/EwasteProject/frontend/admin.html"
-                );
+                        String storedPassword = rs.getString("password");
+                        boolean valid = false;
+                        boolean oldPassword = false;
 
-            } else {
+                        if (storedPassword.startsWith("$2a$")
+                                || storedPassword.startsWith("$2b$")
+                                || storedPassword.startsWith("$2y$")) {
 
-                response.getWriter().println(
-                    "<h2>Invalid Admin email or password</h2>"
-                );
+                            valid = BCrypt.checkpw(password, storedPassword);
+
+                        } else if (storedPassword.equals(password)) {
+
+                            valid = true;
+                            oldPassword = true;
+                        }
+
+                        if (valid) {
+
+                            if (oldPassword) {
+
+                                String hash = BCrypt.hashpw(
+                                    password, BCrypt.gensalt(12));
+
+                                try (PreparedStatement update =
+                                    con.prepareStatement(
+                                        "UPDATE users SET password = ? WHERE id = ?")) {
+
+                                    update.setString(1, hash);
+                                    update.setInt(2, rs.getInt("id"));
+                                    update.executeUpdate();
+                                }
+                            }
+
+                            HttpSession session = request.getSession();
+
+                            session.setAttribute("user_id", rs.getInt("id"));
+                            session.setAttribute("name", rs.getString("name"));
+                            session.setAttribute("role", "ADMIN");
+
+                            response.sendRedirect(
+                                "/EwasteProject/frontend/admin.html");
+
+                        } else {
+                            response.getWriter().println(
+                                "Invalid Admin email or password");
+                        }
+
+                    } else {
+                        response.getWriter().println(
+                            "Invalid Admin email or password");
+                    }
+                }
             }
 
         } catch (Exception e) {
-
             e.printStackTrace();
-
-            response.getWriter().println(
-                "Admin Login failed: " + e.getMessage()
-            );
+            response.sendError(500, "Admin login failed");
         }
     }
 }
